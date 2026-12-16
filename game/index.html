@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NIGHT SHIFT — AGV Warehouse Spot the Difference</title>
+<title>DAY SHIFT — Spot 10 Differences in the AGV Warehouse</title>
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/overlays.css">
 </head>
@@ -11,8 +11,8 @@
 <main id="cabinet">
   <header id="topbar">
     <div id="brand">
-      <h1>NIGHT SHIFT</h1>
-      <p>AGV warehouse · spot the difference</p>
+      <h1>DAY SHIFT</h1>
+      <p>Spot 10 differences · 5 levels</p>
     </div>
     <div id="levelTag">
       <span id="levelName">Inbound Dock</span>
@@ -35,17 +35,17 @@
   <section id="stage">
     <figure class="panel" id="panelLeft">
       <figcaption><span class="dot original"></span>ORIGINAL</figcaption>
-      <canvas id="canvasLeft" width="580" height="500"></canvas>
+      <canvas id="canvasLeft" width="580" height="430"></canvas>
     </figure>
     <figure class="panel" id="panelRight">
       <figcaption><span class="dot changed"></span>WITH 10 DIFFERENCES</figcaption>
-      <canvas id="canvasRight" width="580" height="500"></canvas>
+      <canvas id="canvasRight" width="580" height="430"></canvas>
     </figure>
 
     <div id="overlay" class="show">
       <div id="overlayCard">
-        <p id="ovKicker">AGV WAREHOUSE · 3 LEVELS · 30 DIFFERENCES</p>
-        <h2 id="ovTitle">NIGHT SHIFT</h2>
+        <p id="ovKicker">AGV WAREHOUSE · 5 LEVELS · 50 DIFFERENCES</p>
+        <h2 id="ovTitle">DAY SHIFT</h2>
         <div id="ovBody"></div>
         <button id="ovButton" type="button">Start shift</button>
         <p id="ovKeys">Click either picture · H hint · R restart · P pause · Enter confirm</p>
@@ -71,6 +71,8 @@
 <script src="js/scene-dock.js"></script>
 <script src="js/scene-aisle.js"></script>
 <script src="js/scene-charging.js"></script>
+<script src="js/scene-sort.js"></script>
+<script src="js/scene-garden.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/app.js"></script>
 </body>

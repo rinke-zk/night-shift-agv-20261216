@@ -1,4 +1,5 @@
-// Level catalogue and the answer key. Every level carries exactly ten
+// Level catalogue and the answer key: Level{name,tag,seconds,paint,diffs[]},
+// DiffItem{id,x,y,r,tier,label}. Every level carries exactly ten
 // differences: three obvious, four medium, three fine-detail, spread
 // across the corners and the centre. x/y are in the 580x430 scene space;
 // r is the generous click radius around each change.
@@ -60,6 +61,45 @@ NS.LEVELS = [
       { id: "board",   x: 486, y: 110, r: 32, tier: "detail",  label: "Fleet % changed" },
       { id: "barcode", x: 150, y: 340, r: 30, tier: "detail",  label: "Side label stripes" },
       { id: "arrow",   x: 196, y: 392, r: 38, tier: "detail",  label: "Floor arrow reversed" }
+    ]
+  }
+  ,
+  {
+    id: "sort",
+    name: "Sortation Hub",
+    tag: "Belt 2 · parcel party",
+    seconds: 115,
+    paint: "paintSort",
+    diffs: [
+      { id: "sign",    x: 290, y: 48,  r: 42, tier: "obvious", label: "Sign → SHIPPING" },
+      { id: "balloon", x: 132, y: 118, r: 38, tier: "obvious", label: "Balloons floated away" },
+      { id: "gripper", x: 238, y: 168, r: 36, tier: "obvious", label: "Arm dropped parcel" },
+      { id: "shelfbin",x: 495, y: 152, r: 36, tier: "medium",  label: "Bin repainted purple" },
+      { id: "parcel",  x: 360, y: 224, r: 38, tier: "medium",  label: "Fragile parcel purple" },
+      { id: "lamp",    x: 500, y: 62,  r: 34, tier: "medium",  label: "Hanging lamp off" },
+      { id: "beacon",  x: 303, y: 349, r: 32, tier: "medium",  label: "Beacon red + square" },
+      { id: "clock",   x: 72,  y: 72,  r: 34, tier: "detail",  label: "Clock time changed" },
+      { id: "hat",     x: 490, y: 340, r: 32, tier: "detail",  label: "Hard hat turned red" },
+      { id: "arrow",   x: 130, y: 394, r: 38, tier: "detail",  label: "Floor arrow reversed" }
+    ]
+  },
+  {
+    id: "garden",
+    name: "Rooftop Garden",
+    tag: "Solar roof · green warehouse",
+    seconds: 115,
+    paint: "paintGarden",
+    diffs: [
+      { id: "sign",     x: 290, y: 50,  r: 42, tier: "obvious", label: "Sign → SOLAR FARM" },
+      { id: "cloud",    x: 472, y: 68,  r: 40, tier: "obvious", label: "Big cloud drifted off" },
+      { id: "tomato",   x: 452, y: 334, r: 38, tier: "obvious", label: "Tomatoes picked" },
+      { id: "solar",    x: 290, y: 218, r: 42, tier: "medium",  label: "Solar panel turned orange" },
+      { id: "beehive",  x: 505, y: 258, r: 38, tier: "medium",  label: "Beehive repainted blue" },
+      { id: "sunflower",x: 72,  y: 252, r: 36, tier: "medium",  label: "Sunflower turned pink" },
+      { id: "butterfly",x: 402, y: 142, r: 36, tier: "medium",  label: "Butterfly flew away" },
+      { id: "sun",      x: 76,  y: 72,  r: 38, tier: "detail",  label: "Sun put on sunglasses" },
+      { id: "flag",     x: 160, y: 122, r: 32, tier: "detail",  label: "Bunting flag turned blue" },
+      { id: "beacon",   x: 263, y: 351, r: 32, tier: "detail",  label: "Beacon red + square" }
     ]
   }
 ];

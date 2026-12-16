@@ -1,4 +1,4 @@
-// NIGHT SHIFT — make.fun hand-in entry point.
+// DAY SHIFT — make.fun hand-in entry point.
 //
 // Copies the playable game and its screenshots into the output
 // directory, then asks the vendored make.fun library to build the
@@ -60,5 +60,5 @@ cpSync(join(here, "screenshots"), join(outDir, "screenshots"), {
 const dossier = buildDossier(outDir, caps);
 writeFileSync(join(outDir, "dossier.json"), dossier);
 console.log(
-  `handed in NIGHT SHIFT to ${outDir} (${shots.length} screenshots: ${shots.sort().join(", ")})`,
+  `handed in DAY SHIFT to ${outDir} (${shots.length} screenshots: ${shots.sort().join(", ")})`,
 );

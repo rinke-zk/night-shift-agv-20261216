@@ -1,4 +1,6 @@
-// NIGHT SHIFT game state, input, timer, scoring and overlays.
+// DAY SHIFT game state — diffEngine: state machine, hit-test, scoring
+// DiffItem{id,x,y,r,tier,label} · Level{name,tag,seconds,paint,diffs[]}
+// score = 100/find + 20/combo-step + 5/sec-left; hint -10s, miss -5s, input, timer, scoring and overlays.
 // Screenshot mode: ?shot=1&level=2&found=4&time=73&score=640 drops
 // straight into a level with some differences pre-marked and the
 // clock frozen, so marketing shots are deterministic.
@@ -10,7 +12,7 @@
   // panels fill the stage; the scene is painted with a vertical offset
   // over a matching backdrop, and clicks are mapped back by the same
   // offset. Difference coordinates always stay in scene space.
-  const VIEW_H = 500, Y_OFF = 35;
+  const VIEW_H = 430, Y_OFF = 0;
   const params = new URLSearchParams(location.search);
   const SHOT = params.get("shot") === "1";
 
@@ -41,14 +43,14 @@
   function drawMarkers(c, now) {
     level().diffs.forEach(function (d) {
       if (!state.found.has(d.id)) return;
-      c.beginPath(); c.arc(d.x, d.y, 25, 0, Math.PI * 2);
-      c.strokeStyle = "#ffc857"; c.lineWidth = 5; c.stroke();
-      c.beginPath(); c.arc(d.x, d.y, 30, 0, Math.PI * 2);
-      c.strokeStyle = "rgba(255,200,87,0.35)"; c.lineWidth = 3; c.stroke();
-      NS.circ(c, d.x + 22, d.y - 22, 12, "#3ddc84", "#0b1c24", 2.5);
+      c.beginPath(); c.arc(d.x, d.y, 19, 0, Math.PI * 2);
+      c.strokeStyle = "#ff5964"; c.lineWidth = 3.5; c.stroke();
+      c.beginPath(); c.arc(d.x, d.y, 23, 0, Math.PI * 2);
+      c.strokeStyle = "rgba(255,89,100,0.35)"; c.lineWidth = 2; c.stroke();
+      NS.circ(c, d.x + 17, d.y - 17, 10, "#0e9f6e", "#ffffff", 2.5);
       c.beginPath();
-      c.moveTo(d.x + 16, d.y - 22); c.lineTo(d.x + 21, d.y - 16); c.lineTo(d.x + 29, d.y - 29);
-      c.strokeStyle = "#0b1c24"; c.lineWidth = 4; c.lineJoin = "round"; c.lineCap = "round"; c.stroke();
+      c.moveTo(d.x + 12, d.y - 17); c.lineTo(d.x + 16, d.y - 12); c.lineTo(d.x + 23, d.y - 23);
+      c.strokeStyle = "#ffffff"; c.lineWidth = 3.5; c.lineJoin = "round"; c.lineCap = "round"; c.stroke();
     });
     if (state.hintId && now < state.hintUntil) {
       const d = level().diffs.find(function (x) { return x.id === state.hintId; });
@@ -75,9 +77,9 @@
     [[lc, new Set()], [rc, allIds()]].forEach(function (pair) {
       const c = pair[0];
       const g = c.createLinearGradient(0, 0, 0, VIEW_H);
-      g.addColorStop(0, "#1a3a47");
-      g.addColorStop(0.78, "#0d2029");
-      g.addColorStop(1, "#08161d");
+      g.addColorStop(0, "#aee3f7");
+      g.addColorStop(0.78, "#fdeed3");
+      g.addColorStop(1, "#f2cf9b");
       NS.rect(c, 0, 0, NS.W, VIEW_H, g);
       c.save();
       c.translate(0, Y_OFF);
@@ -113,10 +115,10 @@
       const li = document.createElement("li");
       if (state.found.has(d.id)) {
         li.className = "found";
-        li.textContent = "✓ " + d.label;
+        li.textContent = "✓ " + (i + 1);
         li.title = d.label;
       } else {
-        li.textContent = (i + 1) + " · ? ? ?";
+        li.textContent = (i + 1) + " · ?";
       }
       list.appendChild(li);
     });
@@ -149,11 +151,11 @@
   function showStart() {
     state.screen = "start";
     showOverlay(
-      "AGV warehouse · 3 levels · 30 differences",
-      "NIGHT SHIFT",
-      "<p>The night crew left ten changes in every bay. Compare the two " +
+      "AGV warehouse · 5 levels · 50 differences",
+      "DAY SHIFT",
+      "<p>Spot <b>10 differences</b> in every sunny bay. Compare the two " +
       "pictures and click each difference — on either side — before the " +
-      "shift bell. Streaks build combo points; a wrong click costs " +
+      "bell. Streaks build combo points; a wrong click costs " +
       "<b>5 seconds</b>, a hint costs <b>10</b>.</p>" +
       "<div class='levels'>" +
       NS.LEVELS.map(function (l, i) {
@@ -196,8 +198,8 @@
 
   function showFinal() {
     state.screen = "final";
-    const grade = state.score >= 5200 ? "S" : state.score >= 4400 ? "A" :
-                  state.score >= 3500 ? "B" : "C";
+    const grade = state.score >= 8600 ? "S" : state.score >= 7300 ? "A" :
+                  state.score >= 5800 ? "B" : "C";
     const rows = state.results.map(function (r) {
       return "<tr><td>" + r.name + "</td><td>" + r.found + "/10</td><td>" +
         fmtTime(r.timeUsed) + "</td><td>" + r.misses + "</td><td>" + r.score + "</td></tr>";
@@ -385,11 +387,11 @@
 
   /* ---------------- boot / screenshot mode ---------------- */
   if (SHOT) {
-    const lvl = Math.min(3, Math.max(1, parseInt(params.get("level") || "1", 10)));
+    const lvl = Math.min(NS.LEVELS.length, Math.max(1, parseInt(params.get("level") || "1", 10)));
     const foundCount = Math.min(10, Math.max(0, parseInt(params.get("found") || "0", 10)));
     startLevel(lvl - 1);
     // Pre-mark a well-spread subset so shots show markers across the scene.
-    const spread = [0, 5, 9, 2, 7, 4, 1, 8, 3, 6];
+    const spread = [3, 5, 9, 1, 7, 4, 2, 8, 6, 0];
     for (let i = 0; i < foundCount; i++) {
       state.found.add(level().diffs[spread[i]].id);
     }
@@ -400,7 +402,17 @@
     state.timeLeft = parseInt(params.get("time") || "74", 10);
     state.frozen = true;
     $("toast").className = "";
-    refreshHud(); redraw();
+    const scr = params.get("screen");
+    if (scr === "start") { showStart(); }
+    else if (scr === "final") {
+      state.results = NS.LEVELS.map(function (l, i) {
+        return { name: l.name, found: 10, timeUsed: 62 + i * 7, misses: i % 3, score: 1640 + i * 90 };
+      });
+      state.score = 8920; refreshHud(); redraw(); showFinal();
+    } else if (scr === "clear") {
+      state.found = allIds(); state.combo = 10; state.bestCombo = 10;
+      refreshHud(); redraw(); showClear(185, 1985);
+    } else { refreshHud(); redraw(); }
   } else {
     showStart();
   }

@@ -5,52 +5,53 @@
   display: none;
   align-items: center;
   justify-content: center;
-  background: rgba(6, 18, 24, .72);
+  background: rgba(255, 248, 231, .55);
   border-radius: 14px;
   z-index: 5;
 }
 #overlay.show { display: flex; }
 
 #overlayCard {
-  width: min(620px, 92%);
+  width: min(860px, 94%);
   max-height: 94%;
   overflow: auto;
   text-align: center;
-  background: linear-gradient(180deg, #17394a, #0d2733);
-  border: 2px solid #ffc857;
+  background: linear-gradient(180deg, #fffdf4, #fff1d6);
+  border: 3px solid #ff7a29;
   border-radius: 18px;
   padding: 26px 34px 22px;
-  box-shadow: 0 24px 60px rgba(0,0,0,.6);
+  box-shadow: 0 24px 60px rgba(90,60,10,.35);
 }
 #ovKicker {
   font-size: 11px;
   letter-spacing: 3px;
-  color: #2ec4b6;
+  color: #0e7c86;
   text-transform: uppercase;
 }
 #ovTitle {
   font-size: 44px;
   letter-spacing: 5px;
-  color: #ffc857;
+  color: #e85d04;
   margin: 6px 0 12px;
-  text-shadow: 0 3px 0 rgba(0,0,0,.45);
+  text-shadow: 0 3px 0 #ffe3a1;
 }
-#ovBody { font-size: 15px; line-height: 1.55; color: #e9dfc9; }
+#ovBody { font-size: 15px; line-height: 1.55; color: #274b5c; }
 #ovBody .levels {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   justify-content: center;
   margin: 14px 0 4px;
 }
 #ovBody .levels div {
   flex: 1;
-  border: 1px solid #24566b;
+  border: 2px solid #7fd1e8;
   border-radius: 10px;
   padding: 9px 6px;
-  background: rgba(13, 39, 51, .7);
+  background: #ffffff;
 }
-#ovBody .levels b { display: block; color: #ffc857; font-size: 14px; letter-spacing: 1px; }
-#ovBody .levels span { font-size: 11.5px; color: #7fa6b5; }
+#ovBody .levels b { display: block; color: #e85d04; font-size: 14px; letter-spacing: 1px; }
+#ovBody .levels span { font-size: 11.5px; color: #4a7d92; }
 #ovBody table {
   width: 100%;
   border-collapse: collapse;
@@ -59,19 +60,19 @@
 }
 #ovBody th, #ovBody td {
   padding: 7px 8px;
-  border-bottom: 1px solid #24566b;
+  border-bottom: 1px solid #bfe3ee;
   text-align: right;
 }
 #ovBody th:first-child, #ovBody td:first-child { text-align: left; }
-#ovBody th { color: #7fa6b5; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; }
+#ovBody th { color: #17617a; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; }
 #ovBody .grade {
   font-size: 58px;
   font-weight: 900;
-  color: #3ddc84;
+  color: #0e9f6e;
   line-height: 1.1;
-  text-shadow: 0 3px 0 rgba(0,0,0,.45);
+  text-shadow: 0 3px 0 #cdeedd;
 }
-#ovBody .big { font-size: 19px; font-weight: 800; color: #ffc857; }
+#ovBody .big { font-size: 19px; font-weight: 800; color: #e85d04; }
 
 #ovButton {
   font: inherit;
@@ -79,8 +80,8 @@
   font-weight: 900;
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: #0b1c24;
-  background: linear-gradient(180deg, #ffd97a, #ffc857);
+  color: #ffffff;
+  background: linear-gradient(180deg, #ffb703, #ff7a29);
   border: none;
   border-radius: 12px;
   padding: 13px 38px;
@@ -90,16 +91,16 @@
 }
 #ovButton:hover { filter: brightness(1.06); }
 #ovButton:active { transform: translateY(3px); box-shadow: 0 3px 0 #a97c1c; }
-#ovKeys { margin-top: 13px; font-size: 11.5px; letter-spacing: 1.4px; color: #7fa6b5; }
+#ovKeys { margin-top: 13px; font-size: 11.5px; letter-spacing: 1.4px; color: #4a7d92; }
 
 #toast {
   position: absolute;
   left: 50%;
   bottom: 18px;
   transform: translate(-50%, 16px);
-  background: rgba(11, 28, 36, .92);
-  border: 1.5px solid #ffc857;
-  color: #ffc857;
+  background: #12303e;
+  border: 2px solid #ffb703;
+  color: #ffd93b;
   font-weight: 800;
   letter-spacing: 1px;
   padding: 9px 20px;

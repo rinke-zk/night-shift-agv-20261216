@@ -49,23 +49,36 @@ NS.txt = function (c, s, x, y, size, color, align, weight) {
 // Room shell: panelled teal wall, skirting, tiled floor with guide lanes.
 NS.room = function (c, wall, floorY) {
   const g = c.createLinearGradient(0, 0, 0, NS.H);
-  g.addColorStop(0, wall || "#1a3a47");
-  g.addColorStop(0.72, "#122a36");
-  g.addColorStop(0.721, "#0d2029");
-  g.addColorStop(1, "#08161d");
+  g.addColorStop(0, "#aee3f7");
+  g.addColorStop(0.55, "#dff3e4");
+  g.addColorStop(0.72, "#fdeed3");
+  g.addColorStop(0.721, "#f2cf9b");
+  g.addColorStop(1, "#e8b978");
   NS.rect(c, 0, 0, NS.W, NS.H, g);
-  c.strokeStyle = "rgba(255,255,255,0.055)"; c.lineWidth = 2;
+  c.strokeStyle = "rgba(38,90,110,0.14)"; c.lineWidth = 2;
   for (let x = 58; x < NS.W; x += 58) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, floorY); c.stroke(); }
-  NS.line(c, 0, 118, NS.W, 118, "rgba(255,255,255,0.05)", 2);
-  NS.rect(c, 0, floorY - 8, NS.W, 8, "#0a1a22");
+  NS.line(c, 0, 118, NS.W, 118, "rgba(38,90,110,0.12)", 2);
+  NS.rect(c, 0, floorY - 8, NS.W, 8, "#c98d4e");
   // floor perspective seams + painted lane
-  c.strokeStyle = "rgba(127,166,181,0.20)"; c.lineWidth = 2;
+  c.strokeStyle = "rgba(140,90,40,0.28)"; c.lineWidth = 2;
   for (let i = -4; i <= 4; i++) {
     c.beginPath(); c.moveTo(290 + i * 52, floorY); c.lineTo(290 + i * 118, NS.H); c.stroke();
   }
-  NS.line(c, 0, floorY + 34, NS.W, floorY + 34, "rgba(127,166,181,0.14)", 2);
-  NS.line(c, 0, floorY + 70, NS.W, floorY + 70, "rgba(127,166,181,0.10)", 2);
-  NS.rect(c, 0, floorY + 2, NS.W, 5, "rgba(255,200,87,0.55)");
+  NS.line(c, 0, floorY + 34, NS.W, floorY + 34, "rgba(140,90,40,0.20)", 2);
+  NS.line(c, 0, floorY + 70, NS.W, floorY + 70, "rgba(140,90,40,0.16)", 2);
+  NS.rect(c, 0, floorY + 2, NS.W, 5, "rgba(255,122,41,0.75)");
+  // festive bunting + wall posters: colour density in every scene
+  const cols = ["#ff5964", "#ffc857", "#3ddc84", "#2ec4b6", "#ff7a29", "#8e5bd6"];
+  for (let i = 0; i < 12; i++) {
+    const bx = 18 + i * 48, by = 16 + Math.sin(i * 1.1) * 5;
+    NS.poly(c, [[bx, by], [bx + 26, by], [bx + 13, by + 24]], cols[i % 6]);
+  }
+  NS.circ(c, 540, 44, 22, "#ffd93b", "#e8a812", 3);
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4;
+    NS.line(c, 540 + Math.cos(a) * 27, 44 + Math.sin(a) * 27,
+      540 + Math.cos(a) * 35, 44 + Math.sin(a) * 35, "#e8a812", 4);
+  }
 };
 
 // Diagonal hazard strip.
